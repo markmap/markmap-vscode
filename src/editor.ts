@@ -7,6 +7,7 @@ import {
   Selection,
   TabInputText,
   TextDocument,
+  TextEditorRevealType,
   Uri,
   ViewColumn,
   Webview,
@@ -16,6 +17,7 @@ import {
   workspace,
 } from 'vscode';
 import { Utils } from 'vscode-uri';
+import { findHeadingOffset } from './headings';
 import { isSafeRelPath } from './paths';
 import type { HostMessage, WebviewMessage } from './protocol';
 
@@ -200,12 +202,45 @@ export class MarkmapEditor implements CustomTextEditorProvider {
           vscodeWindow.showErrorMessage(`Cannot export the map: ${error}`);
         if (targetUri && content != null) await writeFile(targetUri, content);
       },
-      openFile(relPath) {
-        if (!isSafeRelPath(relPath)) return;
-        commands.executeCommand(
-          'vscode.open',
-          Utils.joinPath(documentDir, relPath),
-        );
+      async openFile(relPath) {
+        try {
+          if (/^[a-z][a-z\d+.-]*:/i.test(relPath)) return;
+          // A schemeless URI would otherwise be parsed as an absolute file path.
+          const link = Uri.parse(`relative:${relPath}`);
+          if (
+            link.authority ||
+            link.query ||
+            !link.path ||
+            !isSafeRelPath(link.path)
+          )
+            return;
+          const uri = Utils.joinPath(documentDir, link.path);
+          if (!link.fragment) {
+            await commands.executeCommand('vscode.open', uri);
+            return;
+          }
+          const target = await workspace.openTextDocument(uri);
+          if (target.languageId !== 'markdown') {
+            await commands.executeCommand(
+              'vscode.open',
+              uri.with({ fragment: link.fragment }),
+            );
+            return;
+          }
+          const editor = await vscodeWindow.showTextDocument(target);
+          const offset = findHeadingOffset(target.getText(), link.fragment);
+          if (offset == null) {
+            vscodeWindow.showWarningMessage(
+              `Cannot find Markdown heading "#${link.fragment}".`,
+            );
+            return;
+          }
+          const position = new Position(target.positionAt(offset).line, 0);
+          editor.selection = new Selection(position, position);
+          editor.revealRange(editor.selection, TextEditorRevealType.InCenter);
+        } catch {
+          vscodeWindow.showErrorMessage(`Cannot open link "${relPath}"!`);
+        }
       },
       async setFocus(offset) {
         const viewColumn = vscodeWindow.tabGroups.all

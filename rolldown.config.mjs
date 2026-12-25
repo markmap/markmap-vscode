@@ -52,6 +52,8 @@ export default defineConfig([
     input: { extension: 'src/extension.ts' },
     plugins: [pageClients()],
     external: ['vscode'],
+    // The extension host has no DOM, so skip builds that need one.
+    resolve: { conditionNames: ['worker'] },
     output: {
       format: 'cjs',
       dir: 'dist',

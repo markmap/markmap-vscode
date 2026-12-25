@@ -1,14 +1,10 @@
 import { createPage } from '@markmap/page';
 import { debounce } from 'es-toolkit';
-import GithubSlugger from 'github-slugger';
 import {
   CustomTextEditorProvider,
-  DocumentSymbol,
   ExtensionContext,
   Position,
   Selection,
-  SymbolInformation,
-  SymbolKind,
   TabInputText,
   TextDocument,
   TextEditorRevealType,
@@ -21,6 +17,7 @@ import {
   workspace,
 } from 'vscode';
 import { Utils } from 'vscode-uri';
+import { findHeadingOffset } from './headings';
 import { isSafeRelPath } from './paths';
 import type { HostMessage, WebviewMessage } from './protocol';
 
@@ -231,44 +228,14 @@ export class MarkmapEditor implements CustomTextEditorProvider {
             return;
           }
           const editor = await vscodeWindow.showTextDocument(target);
-          const symbols = await commands.executeCommand<
-            (DocumentSymbol | SymbolInformation)[]
-          >('vscode.executeDocumentSymbolProvider', uri);
-          const headings: { text: string; position: Position }[] = [];
-          const collect = (items: typeof symbols) => {
-            for (const symbol of items || []) {
-              // Markdown headings are String symbols named "# Heading";
-              // link definitions are Constant symbols and must not consume slugs.
-              if (symbol.kind === SymbolKind.String) {
-                headings.push({
-                  text: symbol.name.replace(/^#{1,6}\s+/, '').trim(),
-                  position:
-                    'selectionRange' in symbol
-                      ? symbol.selectionRange.start
-                      : symbol.location.range.start,
-                });
-              }
-              if ('children' in symbol) collect(symbol.children);
-            }
-          };
-          collect(symbols);
-          // Duplicate slugs are assigned in source order, not provider tree order.
-          headings.sort(
-            (a, b) =>
-              a.position.line - b.position.line ||
-              a.position.character - b.position.character,
-          );
-          const slugger = new GithubSlugger();
-          const heading = headings.find(
-            (item) => slugger.slug(item.text) === link.fragment,
-          );
-          if (!heading) {
+          const offset = findHeadingOffset(target.getText(), link.fragment);
+          if (offset == null) {
             vscodeWindow.showWarningMessage(
               `Cannot find Markdown heading "#${link.fragment}".`,
             );
             return;
           }
-          const position = new Position(heading.position.line, 0);
+          const position = new Position(target.positionAt(offset).line, 0);
           editor.selection = new Selection(position, position);
           editor.revealRange(editor.selection, TextEditorRevealType.InCenter);
         } catch {

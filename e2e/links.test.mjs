@@ -6,19 +6,24 @@ import { runInNewContext } from 'node:vm';
 import { URI } from 'vscode-uri';
 
 const extension = readFileSync(new URL('../dist/extension.js', import.meta.url), 'utf8');
-const position = (line) => ({ line, character: 0 });
-const range = (line) => ({ start: position(line), end: position(line) });
-const symbols = [{
-  name: '# Other', kind: 14, range: range(0), selectionRange: range(0),
-  children: [
-    { name: '[duplicate]', kind: 13, range: range(2), selectionRange: range(2) },
-    { name: '## 006: Café outage, naïve retries and recovery', kind: 14, range: range(4), selectionRange: range(4) },
-    { name: '## Duplicate', kind: 14, range: range(8), selectionRange: range(8) },
-    { name: '## Duplicate', kind: 14, range: range(12), selectionRange: range(12) },
-  ],
-}];
+const document = `# Other
 
-function createHost(items = symbols, { languageId = 'markdown', openError } = {}) {
+[duplicate]: https://example.com
+
+## 006: Café outage, naïve retries and recovery
+
+Unicode heading navigation must use the heading text.
+
+## Duplicate
+
+First occurrence.
+
+## Duplicate
+
+Second occurrence.
+`;
+
+function createHost(text = document, { languageId = 'markdown', openError } = {}) {
   const calls = { commands: [], opened: [], warnings: [], errors: [], revealed: [] };
   class Position {
     constructor(line, character) { Object.assign(this, { line, character }); }
@@ -31,12 +36,11 @@ function createHost(items = symbols, { languageId = 'markdown', openError } = {}
   let provider;
   let receive;
   const api = {
-    Uri: URI, Position, Selection, SymbolKind: { String: 14 }, TextEditorRevealType: { InCenter: 1 },
+    Uri: URI, Position, Selection, TextEditorRevealType: { InCenter: 1 },
     commands: {
       registerCommand: () => disposable,
       async executeCommand(command, ...args) {
         calls.commands.push({ command, args });
-        if (command === 'vscode.executeDocumentSymbolProvider') return items;
       },
     },
     workspace: {
@@ -44,7 +48,15 @@ function createHost(items = symbols, { languageId = 'markdown', openError } = {}
       async openTextDocument(uri) {
         calls.opened.push(uri);
         if (openError) throw openError;
-        return { uri, languageId };
+        return {
+          uri,
+          languageId,
+          getText: () => text,
+          positionAt(offset) {
+            const lines = text.slice(0, offset).split('\n');
+            return new Position(lines.length - 1, lines.at(-1).length);
+          },
+        };
       },
       onDidChangeTextDocument: () => disposable,
       onDidChangeConfiguration: () => disposable,
@@ -84,7 +96,7 @@ function createHost(items = symbols, { languageId = 'markdown', openError } = {}
   };
 }
 
-test('Unicode and encoded fragments select the real Markdown symbol heading', async () => {
+test('Unicode and encoded fragments select the matching heading', async () => {
   for (const fragment of [
     '006-café-outage-naïve-retries-and-recovery',
     encodeURIComponent('006-café-outage-naïve-retries-and-recovery'),
@@ -99,24 +111,37 @@ test('Unicode and encoded fragments select the real Markdown symbol heading', as
   }
 });
 
-test('duplicate headings use document order and ignore link-definition symbols', async () => {
-  const { click, editor } = createHost([{
-    ...symbols[0],
-    children: [...symbols[0].children].reverse(),
-  }]);
+test('duplicate headings are numbered in document order', async () => {
+  const { click, editor } = createHost();
   await click('./other.md#duplicate-1');
   assert.equal(editor.selection?.start.line, 12);
 });
 
-test('flat SymbolInformation results resolve headings too', async () => {
-  const flat = symbols[0].children.map((symbol) => ({
-    name: symbol.name,
-    kind: symbol.kind,
-    location: { uri: URI.file('/workspace/other.md'), range: symbol.selectionRange },
-  }));
-  const { click, editor } = createHost(flat);
-  await click('./other.md#duplicate-1');
-  assert.equal(editor.selection?.start.line, 12);
+test('headings are slugged by their rendered text', async () => {
+  const text = [
+    '# Root', '',
+    '## [Link](https://example.com) and **bold** `code`', '',
+    '## Picture ![alt](a.png) <!-- markmap: fold -->', '',
+  ].join('\n');
+  for (const [fragment, line] of [
+    ['link-and-bold-code', 2],
+    ['picture', 4],
+  ]) {
+    const { click, editor } = createHost(text);
+    await click(`./other.md#${fragment}`);
+    assert.equal(editor.selection?.start.line, line, fragment);
+  }
+});
+
+test('front matter and code blocks are not headings; setext headings are', async () => {
+  const text = [
+    '---', 'title: Title', '---', '',
+    '```sh', '# Setup', '```', '',
+    'Setup', '=====', '',
+  ].join('\n');
+  const { click, editor } = createHost(text);
+  await click('./other.md#setup');
+  assert.equal(editor.selection?.start.line, 8);
 });
 
 test('encoded file paths are decoded separately from the heading fragment', async () => {
@@ -143,7 +168,7 @@ test('missing headings open the source and report the missing anchor', async () 
 });
 
 test('non-Markdown fragments retain the VS Code file opener', async () => {
-  const { click, calls } = createHost([], { languageId: 'plaintext' });
+  const { click, calls } = createHost('', { languageId: 'plaintext' });
   await click('./other.txt#section');
   assert.equal(calls.commands.length, 1);
   assert.equal(calls.commands[0].command, 'vscode.open');
@@ -152,16 +177,8 @@ test('non-Markdown fragments retain the VS Code file opener', async () => {
   assert.deepEqual(calls.errors, []);
 });
 
-test('missing symbol providers warn without throwing', async () => {
-  const { click, calls, editor } = createHost(null);
-  await click('./other.md#duplicate');
-  assert.equal(calls.warnings.length, 1);
-  assert.equal(editor.selection, undefined);
-  assert.deepEqual(calls.errors, []);
-});
-
 test('unreadable target documents report an error', async () => {
-  const { click, calls } = createHost([], { openError: new Error('File not found') });
+  const { click, calls } = createHost('', { openError: new Error('File not found') });
   await click('./missing.md#heading');
   assert.equal(calls.errors.length, 1);
   assert.deepEqual(calls.warnings, []);

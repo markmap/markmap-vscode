@@ -14,7 +14,7 @@ Each suite prints `PASS`/`FAIL` lines and exits non-zero if any check fails.
 They copy `e2e/fixture` to a temp folder, so nothing is written into the repo.
 
 The focused `test:links` checks load the built extension with VS Code API stubs.
-They cover heading-symbol prefixes and shapes, Unicode and duplicate anchors,
+They cover heading parsing, Unicode and duplicate anchors,
 encoded paths, plain links, missing headings, and the existing path restrictions.
 They do not replace the real VS Code suites below.
 

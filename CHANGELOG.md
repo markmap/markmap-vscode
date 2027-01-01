@@ -1,5 +1,16 @@
 # Change Log
 
+## 0.3.2
+
+- Open links to headings in other Markdown files at the heading, such as `other.md#some-heading`
+- Update `@markmap/*` to 1.3.0
+  - Color a branch with `<!-- markmap: color=red -->`
+  - Support right-to-left languages with `direction: rtl`
+  - Show the numbers of ordered lists
+  - Show footnotes in the notes of the nodes that refer to them
+  - Show `<br>` as a line break
+  - Fix label wrapping around inline code, no-break spaces, and punctuation after math or images
+
 ## 0.3.0
 
 Rebuilt on the new `@markmap/*` packages.

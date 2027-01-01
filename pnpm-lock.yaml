@@ -9,32 +9,32 @@ importers:
   .:
     devDependencies:
       '@markmap/canvas':
-        specifier: 1.1.0
-        version: 1.1.0(@markmap/view@1.1.0)
+        specifier: ^1.3.0
+        version: 1.3.0(@markmap/view@1.3.0)
       '@markmap/core':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: ^1.3.0
+        version: 1.3.0
       '@markmap/element':
-        specifier: 1.1.0
-        version: 1.1.0(supports-color@7.2.0)
+        specifier: ^1.3.0
+        version: 1.3.0
       '@markmap/page':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: ^1.3.0
+        version: 1.3.0
       '@markmap/parse':
-        specifier: ^1.1.0
-        version: 1.1.0(supports-color@7.2.0)
+        specifier: ^1.3.0
+        version: 1.3.0
       '@markmap/plugin-math':
-        specifier: 1.1.0
-        version: 1.1.0(supports-color@7.2.0)
+        specifier: ^1.3.0
+        version: 1.3.0
       '@markmap/render':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: ^1.3.0
+        version: 1.3.0
       '@markmap/toolbar':
-        specifier: 1.1.0
-        version: 1.1.0(@markmap/view@1.1.0)
+        specifier: ^1.3.0
+        version: 1.3.0(@markmap/view@1.3.0)
       '@markmap/view':
-        specifier: 1.1.0
-        version: 1.1.0
+        specifier: ^1.3.0
+        version: 1.3.0
       '@types/node':
         specifier: ^24.0.1
         version: 24.19.2
@@ -46,10 +46,10 @@ importers:
         version: 1.57.5
       '@vscode/test-web':
         specifier: ^0.0.81
-        version: 0.0.81(bare-buffer@3.7.1)(supports-color@7.2.0)
+        version: 0.0.81(bare-buffer@3.7.1)
       '@vscode/vsce':
         specifier: ^4.1.0
-        version: 4.1.0(supports-color@7.2.0)
+        version: 4.1.0
       del-cli:
         specifier: ^8.0.1
         version: 8.0.1
@@ -67,7 +67,7 @@ importers:
         version: 17.6.0
       ovsx:
         specifier: ^1.2.0
-        version: 1.3.0(@types/node@24.19.2)(supports-color@7.2.0)
+        version: 1.3.0(@types/node@24.19.2)
       oxfmt:
         specifier: ^0.76.0
         version: 0.76.0
@@ -290,13 +290,14 @@ packages:
   '@koa/router@15.7.1':
     resolution: {integrity: sha512-dAMN3Sp/YBSSpaJ/Mgb2emPs4nPWnrKyfv+Zy22AQGBDC53gClhBwiyXdaC/ZPccMs7JWnzgIl1ungYyzyoScg==}
     engines: {node: '>= 20'}
+    deprecated: 'Security: before 15.7.2, middleware added with router.use() (such as an auth check) can be skipped by a router prefix, a route path, or the case or percent-encoding of a request, and a nested router ignores its host option. Upgrade to 15.7.2 or later: https://github.com/koajs/router/security/advisories'
     peerDependencies:
       koa: ^2.0.0 || ^3.0.0
 
-  '@markmap/canvas@1.1.0':
-    resolution: {integrity: sha512-UNkl5M7kLpn7hh7jeYinGo8K1Yl/20NsrDlpg8tTiTyuArwR6l2oxdJwoAx6kJUm/ZNAexbRmnFTFM9g6tc6rQ==}
+  '@markmap/canvas@1.3.0':
+    resolution: {integrity: sha512-qVg0wSJsXCJv2r5+w8PYRptu0SyARDfsWRxHfqousd5OpWG3NDvo4NFiStVLc6REViTT4fBRUak3sKZu2h9B2w==}
     peerDependencies:
-      '@markmap/view': ^1.1.0
+      '@markmap/view': ^1.3.0
       '@napi-rs/canvas': ^1.1.0
     peerDependenciesMeta:
       '@markmap/view':
@@ -304,31 +305,31 @@ packages:
       '@napi-rs/canvas':
         optional: true
 
-  '@markmap/core@1.1.0':
-    resolution: {integrity: sha512-KsPt8dOAiMjNrFA7u3AmFTqiynbX30kvMCLu/66xf6qfylYVgIjSJgV6cpTWvouZYA5VtwWyLMZMwMZHo0NB3w==}
+  '@markmap/core@1.3.0':
+    resolution: {integrity: sha512-uiSrIaUFTN5zwvRUb2s7Ngeodjd2EZXcf0AUfCyT0/q9LjFaoBA+ZpktOl4M/Ptv3jbl6pZctuVvb3t+WoxM1g==}
 
-  '@markmap/element@1.1.0':
-    resolution: {integrity: sha512-ppOy4PHbvgX2w7sSc6FWYx8IXNEHGFYSeV1oqPrT4vkLmDyVqLctVwigzKcO3gWMkDHIROpu5kJZ6JDh1cFAfg==}
+  '@markmap/element@1.3.0':
+    resolution: {integrity: sha512-Jpc69ToD0fOZWvX2jN20hNrYpKwrUP3rH+U7wWeoH2seOwrIS+p9iMoj8EkQL9ZfFwYUuFp5ClIDIMZiAyHLRg==}
 
-  '@markmap/page@1.1.0':
-    resolution: {integrity: sha512-/du24MMkWUgpiTYpvgHRpiOdQtS+yP1Mup6DAlnRgswLX/ZTAaN3UqCALmo7XDXYOs58VGrSz25mlCBWdGatAQ==}
+  '@markmap/page@1.3.0':
+    resolution: {integrity: sha512-F8uPee+hz/lHtyC+pj29kRUBoGMVFap4d63KYavbSPBzQ59BlksaoNnaUk9vv94C5a6J2OLrft2yZ1qXrrUKEw==}
 
-  '@markmap/parse@1.1.0':
-    resolution: {integrity: sha512-Gr5LOtr4pwN2sISMVolCUdSfbCW74/n2z5+WVfMNlv8Djuna1BHNwg0tSpBE17C6SM9i0SEUi3oZa6e5J3IC8A==}
+  '@markmap/parse@1.3.0':
+    resolution: {integrity: sha512-AxqRww5VwkCF5Q+mNE9TslVAj4KkftnEYvocOJHKzmJ8lfd20ww0P4ue51x2ZeRqTxdQuGSmGHq1QQA++WC9ZA==}
 
-  '@markmap/plugin-math@1.1.0':
-    resolution: {integrity: sha512-xlQSbmTf5YAo/FYnE/a1c1JCDvhb9RR/jnTegVT9ewrAPQPwmrFMwioYBYucD27mcCO6ao+g2u8b1QuLZ4LHmw==}
+  '@markmap/plugin-math@1.3.0':
+    resolution: {integrity: sha512-SEirFU+Y5p6XK1CSiI7SqZbTUgM1esjTb1Hj8BdqQhnQuUZoFI2MUV77z9cPdJrsf5+CbS/sv80XeSD22e8U8Q==}
 
-  '@markmap/render@1.1.0':
-    resolution: {integrity: sha512-nHHLi+YsCJISrW3Ge+M+IWU+l3dUIi2kUHQBG6qwVGjyRqWsStEQ5Yz9wjXyXTOmoIX5gJHzJ3H6Ks5tM3kfmw==}
+  '@markmap/render@1.3.0':
+    resolution: {integrity: sha512-3+jylSxUxu6zdfP0NykgHL5hKT6nmcc76kFzO9AkJfdbW5fruAFsBL/xzV692Ut/gPAdTCym2DBw9Yl+EewNTA==}
 
-  '@markmap/toolbar@1.1.0':
-    resolution: {integrity: sha512-YCH7OJD3EMEbeXg2loj49GNIwe/TWhPczIHVi5eEIGLZjBhiEa7IzYyVY/gLHLZ+TLeHf1oQMUMYnkcf4ScYGQ==}
+  '@markmap/toolbar@1.3.0':
+    resolution: {integrity: sha512-MzC5q1t2Im+Zm+r/cPZDTpEI1i8K6O43lx+Y7m+aIH3KpiTPY3Apz5v/BxttSGpeYAGhEXKAOVLr6PDbk9tp8g==}
     peerDependencies:
-      '@markmap/view': ^1.1.0
+      '@markmap/view': ^1.3.0
 
-  '@markmap/view@1.1.0':
-    resolution: {integrity: sha512-0uvtZaCtqpsCt0NVjhPLwuiHpkb61z5FXsdbxwEqfPWW2NoR4GDy95ewUfHDVL3YLLtCENijivaCLBNqYPatiw==}
+  '@markmap/view@1.3.0':
+    resolution: {integrity: sha512-tNPzdq6Q/0jSaAZ07ql+T+9o0CMGyBzilvwPGeNMoASe7hLUdwHLt/U0rscN+ZpQ1lOdkYmjBCAu0PgGs3RO0w==}
 
   '@mathjax/mathjax-newcm-font@4.1.3':
     resolution: {integrity: sha512-gzAB3dFHilHX1l5x2xUqRL+1jDQt3Fyza1DkEMVXWC4E8SvsGdlgEza47HYi2WhVcgfkvf4zgUGzuhbq3Pjlew==}
@@ -1209,6 +1210,9 @@ packages:
     resolution: {integrity: sha512-NF+epuEdnUYVlGuhaxbbq+dvJttwLnGY+YixlXlME5KpQ5W3CnXA5cVTneY3SPbPDRkcjMbifrwmFYcClgOZeg==}
     engines: {node: '>= 0.8'}
 
+  bidi-js@1.1.0:
+    resolution: {integrity: sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==}
+
   binaryextensions@6.11.0:
     resolution: {integrity: sha512-sXnYK/Ij80TO3lcqZVV2YgfKN5QjUWIRk/XSm2J/4bd/lPko3lvk0O4ZppH6m+6hB2/GTu+ptNwVFe1xh+QLQw==}
     engines: {node: '>=4'}
@@ -1585,10 +1589,6 @@ packages:
   gunzip-maybe@1.4.2:
     resolution: {integrity: sha512-4haO1M4mLO91PW57BMsDFf75UmwoRX0GkdD+Faw+Lr+r/OZrOCS0pIBwOL1xCKQqnQzbNFGgK2V2CpBUPeFNTw==}
     hasBin: true
-
-  has-flag@4.0.0:
-    resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
-    engines: {node: '>=8'}
 
   has-property-descriptors@1.0.2:
     resolution: {integrity: sha512-55JNKuIW+vq4Ke1BjOTjM2YctQIvCT7GFzHwmfZPGo5wnrgkid0YQtnAleFSqumZm4az3n2BS+erby5ipJdgrg==}
@@ -2225,6 +2225,10 @@ packages:
   remark-stringify@11.0.0:
     resolution: {integrity: sha512-1OSmLd3awB/t8qdoEOMazZkNsfVTeY4fTsgzcQFdXNq8ToTN4ZGwrMnlda4K6smTFKD+GRV6O48i6Z4iKgPPpw==}
 
+  require-from-string@2.0.2:
+    resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
+    engines: {node: '>=0.10.0'}
+
   resolve-path@1.4.0:
     resolution: {integrity: sha512-i1xevIst/Qa+nA9olDxLWnLk8YZbi8R/7JPbCMcgyWaFR6bKWaexgJgEB5oc2PKMjYdrHynyz0NY+if+H98t1w==}
     engines: {node: '>= 0.8'}
@@ -2350,10 +2354,6 @@ packages:
 
   structured-source@4.0.0:
     resolution: {integrity: sha512-qGzRFNJDjFieQkl/sVOI2dUjHKRyL9dAJi2gCPGJLbJHBIkyOHxjuocpIEfbLioX+qSJpvbYdT49/YCdMznKxA==}
-
-  supports-color@7.2.0:
-    resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
-    engines: {node: '>=8'}
 
   tar-fs@3.1.3:
     resolution: {integrity: sha512-/hU4AXnIdZu+Gvl1pk0oI5f5HxWsCJRtY2aFaJdk9VvyL48DWU6iU5WAIPG+wIi1YvWA6eTJvIviP/tMAZZNwQ==}
@@ -2535,36 +2535,36 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@azure/core-auth@1.11.0(supports-color@7.2.0)':
+  '@azure/core-auth@1.11.0':
     dependencies:
       '@azure/abort-controller': 2.2.0
-      '@azure/core-util': 1.14.0(supports-color@7.2.0)
+      '@azure/core-util': 1.14.0
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/core-client@1.11.1(supports-color@7.2.0)':
+  '@azure/core-client@1.11.1':
     dependencies:
       '@azure/abort-controller': 2.2.0
-      '@azure/core-auth': 1.11.0(supports-color@7.2.0)
-      '@azure/core-rest-pipeline': 1.25.0(supports-color@7.2.0)
+      '@azure/core-auth': 1.11.0
+      '@azure/core-rest-pipeline': 1.25.0
       '@azure/core-tracing': 1.4.0
-      '@azure/core-util': 1.14.0(supports-color@7.2.0)
-      '@azure/logger': 1.4.0(supports-color@7.2.0)
+      '@azure/core-util': 1.14.0
+      '@azure/logger': 1.4.0
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
   '@azure/core-process@1.0.0': {}
 
-  '@azure/core-rest-pipeline@1.25.0(supports-color@7.2.0)':
+  '@azure/core-rest-pipeline@1.25.0':
     dependencies:
       '@azure/abort-controller': 2.2.0
-      '@azure/core-auth': 1.11.0(supports-color@7.2.0)
+      '@azure/core-auth': 1.11.0
       '@azure/core-tracing': 1.4.0
-      '@azure/core-util': 1.14.0(supports-color@7.2.0)
-      '@azure/logger': 1.4.0(supports-color@7.2.0)
-      '@typespec/ts-http-runtime': 0.3.9(supports-color@7.2.0)
+      '@azure/core-util': 1.14.0
+      '@azure/logger': 1.4.0
+      '@typespec/ts-http-runtime': 0.3.9
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
@@ -2573,24 +2573,24 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@azure/core-util@1.14.0(supports-color@7.2.0)':
+  '@azure/core-util@1.14.0':
     dependencies:
       '@azure/abort-controller': 2.2.0
-      '@typespec/ts-http-runtime': 0.3.9(supports-color@7.2.0)
+      '@typespec/ts-http-runtime': 0.3.9
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/identity@4.14.1(supports-color@7.2.0)':
+  '@azure/identity@4.14.1':
     dependencies:
       '@azure/abort-controller': 2.2.0
-      '@azure/core-auth': 1.11.0(supports-color@7.2.0)
-      '@azure/core-client': 1.11.1(supports-color@7.2.0)
+      '@azure/core-auth': 1.11.0
+      '@azure/core-client': 1.11.1
       '@azure/core-process': 1.0.0
-      '@azure/core-rest-pipeline': 1.25.0(supports-color@7.2.0)
+      '@azure/core-rest-pipeline': 1.25.0
       '@azure/core-tracing': 1.4.0
-      '@azure/core-util': 1.14.0(supports-color@7.2.0)
-      '@azure/logger': 1.4.0(supports-color@7.2.0)
+      '@azure/core-util': 1.14.0
+      '@azure/logger': 1.4.0
       '@azure/msal-browser': 5.28.0
       '@azure/msal-node': 7.2.0
       open: 11.0.4
@@ -2598,9 +2598,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/logger@1.4.0(supports-color@7.2.0)':
+  '@azure/logger@1.4.0':
     dependencies:
-      '@typespec/ts-http-runtime': 0.3.9(supports-color@7.2.0)
+      '@typespec/ts-http-runtime': 0.3.9
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
@@ -2763,9 +2763,9 @@ snapshots:
     dependencies:
       vary: 1.1.2
 
-  '@koa/router@15.7.1(koa@3.3.0)(supports-color@7.2.0)':
+  '@koa/router@15.7.1(koa@3.3.0)':
     dependencies:
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       http-errors: 2.0.1
       koa: 3.3.0
       koa-compose: 4.1.0
@@ -2773,65 +2773,71 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@markmap/canvas@1.1.0(@markmap/view@1.1.0)':
+  '@markmap/canvas@1.3.0(@markmap/view@1.3.0)':
     dependencies:
-      '@markmap/core': 1.1.0
-      '@markmap/render': 1.1.0
+      '@markmap/core': 1.3.0
+      '@markmap/render': 1.3.0
     optionalDependencies:
-      '@markmap/view': 1.1.0
+      '@markmap/view': 1.3.0
 
-  '@markmap/core@1.1.0':
+  '@markmap/core@1.3.0':
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
 
-  '@markmap/element@1.1.0(supports-color@7.2.0)':
+  '@markmap/element@1.3.0':
     dependencies:
-      '@markmap/canvas': 1.1.0(@markmap/view@1.1.0)
-      '@markmap/parse': 1.1.0(supports-color@7.2.0)
-      '@markmap/render': 1.1.0
-      '@markmap/toolbar': 1.1.0(@markmap/view@1.1.0)
-      '@markmap/view': 1.1.0
+      '@markmap/canvas': 1.3.0(@markmap/view@1.3.0)
+      '@markmap/parse': 1.3.0
+      '@markmap/render': 1.3.0
+      '@markmap/toolbar': 1.3.0(@markmap/view@1.3.0)
+      '@markmap/view': 1.3.0
     transitivePeerDependencies:
       - '@napi-rs/canvas'
       - supports-color
 
-  '@markmap/page@1.1.0': {}
+  '@markmap/page@1.3.0': {}
 
-  '@markmap/parse@1.1.0(supports-color@7.2.0)':
+  '@markmap/parse@1.3.0':
     dependencies:
-      '@markmap/core': 1.1.0
-      remark-frontmatter: 5.0.0(supports-color@7.2.0)
-      remark-gfm: 4.0.1(supports-color@7.2.0)
-      remark-parse: 11.0.0(supports-color@7.2.0)
+      '@markmap/core': 1.3.0
+      decode-named-character-reference: 1.3.0
+      micromark-util-chunked: 2.0.1
+      micromark-util-classify-character: 2.0.1
+      micromark-util-decode-numeric-character-reference: 2.0.2
+      micromark-util-resolve-all: 2.0.1
+      remark-frontmatter: 5.0.0
+      remark-gfm: 4.0.1
+      remark-parse: 11.0.0
       unified: 11.0.5
       yaml: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
-  '@markmap/plugin-math@1.1.0(supports-color@7.2.0)':
+  '@markmap/plugin-math@1.3.0':
     dependencies:
-      '@markmap/core': 1.1.0
+      '@markmap/core': 1.3.0
       '@mathjax/mathjax-tex-font': 4.1.3
       '@mathjax/src': 4.1.3
-      mdast-util-math: 3.0.0(supports-color@7.2.0)
-      remark-math: 6.0.0(supports-color@7.2.0)
+      mdast-util-math: 3.0.0
+      remark-math: 6.0.0
     transitivePeerDependencies:
       - supports-color
 
-  '@markmap/render@1.1.0':
+  '@markmap/render@1.3.0':
     dependencies:
-      '@markmap/core': 1.1.0
+      '@markmap/core': 1.3.0
+      bidi-js: 1.1.0
       d3-flextree: 2.1.2
 
-  '@markmap/toolbar@1.1.0(@markmap/view@1.1.0)':
+  '@markmap/toolbar@1.3.0(@markmap/view@1.3.0)':
     dependencies:
-      '@markmap/view': 1.1.0
+      '@markmap/view': 1.3.0
 
-  '@markmap/view@1.1.0':
+  '@markmap/view@1.3.0':
     dependencies:
-      '@markmap/core': 1.1.0
-      '@markmap/render': 1.1.0
+      '@markmap/core': 1.3.0
+      '@markmap/render': 1.3.0
       d3-selection: 3.0.1
       d3-zoom: 3.0.1
       flatbush: 4.7.0
@@ -3151,11 +3157,11 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  '@secretlint/core@10.2.2(supports-color@7.2.0)':
+  '@secretlint/core@10.2.2':
     dependencies:
       '@secretlint/profiler': 10.2.2
       '@secretlint/types': 10.2.2
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       structured-source: 4.0.0
     transitivePeerDependencies:
       - supports-color
@@ -3268,28 +3274,28 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@typespec/ts-http-runtime@0.3.9(supports-color@7.2.0)':
+  '@typespec/ts-http-runtime@0.3.9':
     dependencies:
-      http-proxy-agent: 7.0.2(supports-color@7.2.0)
-      https-proxy-agent: 7.0.6(supports-color@7.2.0)
+      http-proxy-agent: 7.0.2
+      https-proxy-agent: 7.0.6
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vscode/test-web@0.0.81(bare-buffer@3.7.1)(supports-color@7.2.0)':
+  '@vscode/test-web@0.0.81(bare-buffer@3.7.1)':
     dependencies:
       '@koa/cors': 5.0.0
-      '@koa/router': 15.7.1(koa@3.3.0)(supports-color@7.2.0)
+      '@koa/router': 15.7.1(koa@3.3.0)
       '@playwright/browser-chromium': 1.65.0
       gunzip-maybe: 1.4.2
-      http-proxy-agent: 9.1.0(supports-color@7.2.0)
-      https-proxy-agent: 9.1.0(supports-color@7.2.0)
+      http-proxy-agent: 9.1.0
+      https-proxy-agent: 9.1.0
       koa: 3.3.0
-      koa-morgan: 1.0.1(supports-color@7.2.0)
-      koa-mount: 4.2.0(supports-color@7.2.0)
-      koa-static: 5.0.0(supports-color@7.2.0)
+      koa-morgan: 1.0.1
+      koa-mount: 4.2.0
+      koa-static: 5.0.0
       minimist: 1.2.8
       playwright: 1.65.0
       tar-fs: 3.1.3(bare-buffer@3.7.1)
@@ -3341,11 +3347,11 @@ snapshots:
       '@vscode/vsce-sign-win32-arm64': 2.0.6
       '@vscode/vsce-sign-win32-x64': 2.0.6
 
-  '@vscode/vsce@4.1.0(supports-color@7.2.0)':
+  '@vscode/vsce@4.1.0':
     dependencies:
-      '@azure/identity': 4.14.1(supports-color@7.2.0)
+      '@azure/identity': 4.14.1
       '@napi-rs/keyring': 1.3.0
-      '@secretlint/core': 10.2.2(supports-color@7.2.0)
+      '@secretlint/core': 10.2.2
       '@secretlint/secretlint-rule-no-dotenv': 10.2.2
       '@secretlint/secretlint-rule-preset-recommend': 10.2.2
       '@secretlint/source-creator': 10.2.2
@@ -3438,6 +3444,10 @@ snapshots:
   basic-auth@2.0.1:
     dependencies:
       safe-buffer: 5.1.2
+
+  bidi-js@1.1.0:
+    dependencies:
+      require-from-string: 2.0.2
 
   binaryextensions@6.11.0:
     dependencies:
@@ -3571,23 +3581,17 @@ snapshots:
       d3-selection: 3.0.1
       d3-transition: 3.0.2(d3-selection@3.0.1)
 
-  debug@2.6.9(supports-color@7.2.0):
+  debug@2.6.9:
     dependencies:
       ms: 2.0.0
-    optionalDependencies:
-      supports-color: 7.2.0
 
-  debug@3.2.7(supports-color@7.2.0):
+  debug@3.2.7:
     dependencies:
       ms: 2.1.3
-    optionalDependencies:
-      supports-color: 7.2.0
 
-  debug@4.4.3(supports-color@7.2.0):
+  debug@4.4.3:
     dependencies:
       ms: 2.1.3
-    optionalDependencies:
-      supports-color: 7.2.0
 
   decode-named-character-reference@1.3.0:
     dependencies:
@@ -3797,9 +3801,6 @@ snapshots:
       pumpify: 1.5.1
       through2: 2.0.5
 
-  has-flag@4.0.0:
-    optional: true
-
   has-property-descriptors@1.0.2:
     dependencies:
       es-define-property: 1.0.1
@@ -3874,33 +3875,33 @@ snapshots:
       statuses: 2.0.2
       toidentifier: 1.0.1
 
-  http-proxy-agent@7.0.2(supports-color@7.2.0):
+  http-proxy-agent@7.0.2:
     dependencies:
       agent-base: 7.1.4
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
 
-  http-proxy-agent@9.1.0(supports-color@7.2.0):
+  http-proxy-agent@9.1.0:
     dependencies:
       agent-base: 9.0.0
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       proxy-agent-negotiate: 1.1.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  https-proxy-agent@7.0.6(supports-color@7.2.0):
+  https-proxy-agent@7.0.6:
     dependencies:
       agent-base: 7.1.4
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
 
-  https-proxy-agent@9.1.0(supports-color@7.2.0):
+  https-proxy-agent@9.1.0:
     dependencies:
       agent-base: 9.0.0
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       proxy-agent-negotiate: 1.1.0
     transitivePeerDependencies:
       - kerberos
@@ -4002,31 +4003,31 @@ snapshots:
 
   koa-compose@4.1.0: {}
 
-  koa-morgan@1.0.1(supports-color@7.2.0):
+  koa-morgan@1.0.1:
     dependencies:
-      morgan: 1.12.1(supports-color@7.2.0)
+      morgan: 1.12.1
     transitivePeerDependencies:
       - supports-color
 
-  koa-mount@4.2.0(supports-color@7.2.0):
+  koa-mount@4.2.0:
     dependencies:
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       koa-compose: 4.1.0
     transitivePeerDependencies:
       - supports-color
 
-  koa-send@5.0.1(supports-color@7.2.0):
+  koa-send@5.0.1:
     dependencies:
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       http-errors: 1.8.1
       resolve-path: 1.4.0
     transitivePeerDependencies:
       - supports-color
 
-  koa-static@5.0.0(supports-color@7.2.0):
+  koa-static@5.0.0:
     dependencies:
-      debug: 3.2.7(supports-color@7.2.0)
-      koa-send: 5.0.1(supports-color@7.2.0)
+      debug: 3.2.7
+      koa-send: 5.0.1
     transitivePeerDependencies:
       - supports-color
 
@@ -4100,14 +4101,14 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
 
-  mdast-util-from-markdown@2.1.0(supports-color@7.2.0):
+  mdast-util-from-markdown@2.1.0:
     dependencies:
       '@types/mdast': 4.0.4
       '@types/unist': 3.0.3
       decode-named-character-reference: 1.3.0
       devlop: 1.1.0
       mdast-util-to-string: 4.0.0
-      micromark: 4.0.3(supports-color@7.2.0)
+      micromark: 4.0.3
       micromark-util-decode-numeric-character-reference: 2.0.2
       micromark-util-decode-string: 2.0.1
       micromark-util-normalize-identifier: 2.0.1
@@ -4117,12 +4118,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-frontmatter@2.0.1(supports-color@7.2.0):
+  mdast-util-frontmatter@2.0.1:
     dependencies:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       escape-string-regexp: 5.0.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.2.2
       micromark-extension-frontmatter: 2.0.0
     transitivePeerDependencies:
@@ -4136,64 +4137,64 @@ snapshots:
       mdast-util-find-and-replace: 3.0.4
       micromark-util-character: 2.1.1
 
-  mdast-util-gfm-footnote@2.1.0(supports-color@7.2.0):
+  mdast-util-gfm-footnote@2.1.0:
     dependencies:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.2.2
       micromark-util-normalize-identifier: 2.0.1
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm-strikethrough@2.0.1(supports-color@7.2.0):
+  mdast-util-gfm-strikethrough@2.0.1:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.2.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm-table@2.0.1(supports-color@7.2.0):
+  mdast-util-gfm-table@2.0.1:
     dependencies:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       markdown-table: 3.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.2.2
       mdast-util-to-string: 4.0.0
       unist-util-visit: 5.2.0
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm-task-list-item@2.0.0(supports-color@7.2.0):
+  mdast-util-gfm-task-list-item@2.0.0:
     dependencies:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.2.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm@3.1.0(supports-color@7.2.0):
+  mdast-util-gfm@3.1.0:
     dependencies:
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-gfm-autolink-literal: 2.1.0
-      mdast-util-gfm-footnote: 2.1.0(supports-color@7.2.0)
-      mdast-util-gfm-strikethrough: 2.0.1(supports-color@7.2.0)
-      mdast-util-gfm-table: 2.0.1(supports-color@7.2.0)
-      mdast-util-gfm-task-list-item: 2.0.0(supports-color@7.2.0)
+      mdast-util-gfm-footnote: 2.1.0
+      mdast-util-gfm-strikethrough: 2.0.1
+      mdast-util-gfm-table: 2.0.1
+      mdast-util-gfm-task-list-item: 2.0.0
       mdast-util-to-markdown: 2.2.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-math@3.0.0(supports-color@7.2.0):
+  mdast-util-math@3.0.0:
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       longest-streak: 3.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.2.2
       unist-util-remove-position: 5.0.0
     transitivePeerDependencies:
@@ -4433,10 +4434,10 @@ snapshots:
 
   micromark-util-types@2.0.3: {}
 
-  micromark@4.0.3(supports-color@7.2.0):
+  micromark@4.0.3:
     dependencies:
       '@types/debug': 4.1.13
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       decode-named-character-reference: 1.3.0
       devlop: 1.1.0
       micromark-core-commonmark: 2.0.4
@@ -4492,10 +4493,10 @@ snapshots:
     dependencies:
       rimraf: 6.1.4
 
-  morgan@1.12.1(supports-color@7.2.0):
+  morgan@1.12.1:
     dependencies:
       basic-auth: 2.0.1
-      debug: 2.6.9(supports-color@7.2.0)
+      debug: 2.6.9
       depd: 2.0.0
       on-finished: 2.4.2
       on-headers: 1.1.0
@@ -4535,10 +4536,10 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.1
 
-  ovsx@1.3.0(@types/node@24.19.2)(supports-color@7.2.0):
+  ovsx@1.3.0(@types/node@24.19.2):
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@24.19.2)
-      '@vscode/vsce': 4.1.0(supports-color@7.2.0)
+      '@vscode/vsce': 4.1.0
       commander: 14.0.3
       cross-keychain: 1.1.0(@types/node@24.19.2)
       is-ci: 2.0.0
@@ -4686,39 +4687,39 @@ snapshots:
       string_decoder: 1.1.1
       util-deprecate: 1.0.2
 
-  remark-frontmatter@5.0.0(supports-color@7.2.0):
+  remark-frontmatter@5.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-frontmatter: 2.0.1(supports-color@7.2.0)
+      mdast-util-frontmatter: 2.0.1
       micromark-extension-frontmatter: 2.0.0
       unified: 11.0.5
     transitivePeerDependencies:
       - supports-color
 
-  remark-gfm@4.0.1(supports-color@7.2.0):
+  remark-gfm@4.0.1:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-gfm: 3.1.0(supports-color@7.2.0)
+      mdast-util-gfm: 3.1.0
       micromark-extension-gfm: 3.0.0
-      remark-parse: 11.0.0(supports-color@7.2.0)
+      remark-parse: 11.0.0
       remark-stringify: 11.0.0
       unified: 11.0.5
     transitivePeerDependencies:
       - supports-color
 
-  remark-math@6.0.0(supports-color@7.2.0):
+  remark-math@6.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-math: 3.0.0(supports-color@7.2.0)
+      mdast-util-math: 3.0.0
       micromark-extension-math: 3.1.0
       unified: 11.0.5
     transitivePeerDependencies:
       - supports-color
 
-  remark-parse@11.0.0(supports-color@7.2.0):
+  remark-parse@11.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       micromark-util-types: 2.0.3
       unified: 11.0.5
     transitivePeerDependencies:
@@ -4729,6 +4730,8 @@ snapshots:
       '@types/mdast': 4.0.4
       mdast-util-to-markdown: 2.2.2
       unified: 11.0.5
+
+  require-from-string@2.0.2: {}
 
   resolve-path@1.4.0:
     dependencies:
@@ -4869,11 +4872,6 @@ snapshots:
   structured-source@4.0.0:
     dependencies:
       boundary: 2.0.0
-
-  supports-color@7.2.0:
-    dependencies:
-      has-flag: 4.0.0
-    optional: true
 
   tar-fs@3.1.3(bare-buffer@3.7.1):
     dependencies:
